@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pix mês a mês</title>
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Pix mês a mês</h1>
+        <p id="cobertura" class="apoio"></p>
+      </div>
+      <button type="button" id="botao-tema" class="botao"></button>
+    </header>
+
+    <section class="resumo" aria-label="Último mês fechado">
+      <div class="destaque">
+        <p class="rotulo" id="destaque-rotulo"></p>
+        <p class="numero" id="destaque-valor"></p>
+        <p class="apoio" id="destaque-variacao"></p>
+      </div>
+      <dl class="indicadores" id="indicadores"></dl>
+    </section>
+
+    <div class="filtros" role="group" aria-label="Período exibido">
+      <button type="button" data-meses="0" aria-pressed="true">Todo o histórico</button>
+      <button type="button" data-meses="36" aria-pressed="false">36 meses</button>
+      <button type="button" data-meses="12" aria-pressed="false">12 meses</button>
+    </div>
+
+    <section class="cartao">
+      <h2>Valor transacionado por mês</h2>
+      <p class="apoio" id="grafico-legenda"></p>
+      <div id="grafico" tabindex="0" role="group"
+           aria-label="Gráfico de colunas do valor transacionado por mês. Use as setas para percorrer os meses."></div>
+      <div id="dica" class="dica" role="status" hidden></div>
+    </section>
+
+    <details class="cartao">
+      <summary>Ver os dados em tabela</summary>
+      <div class="rolagem">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Mês</th>
+              <th scope="col">Valor</th>
+              <th scope="col">Transações</th>
+              <th scope="col">Valor médio</th>
+              <th scope="col">Contra mês anterior</th>
+              <th scope="col">Contra um ano antes</th>
+            </tr>
+          </thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <footer class="apoio">
+      Fonte: Banco Central do Brasil, Meios de Pagamentos Mensais. Inclui o Pix liquidado
+      dentro e fora do SPI e as devoluções. Sem correção pela inflação.
+    </footer>
+  </main>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

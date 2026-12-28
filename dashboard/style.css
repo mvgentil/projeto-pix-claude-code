@@ -1,0 +1,147 @@
+:root {
+  color-scheme: light;
+  --fundo: #f9f9f9;
+  --superficie: #ffffff;
+  --texto: #191919;
+  --texto-2: #666666;
+  --grade: #e7e7e7;
+  --eixo: #c2c2c2;
+  --serie: #257de0;
+}
+
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #0b0b0b;
+  --superficie: #191919;
+  --texto: #efefef;
+  --texto-2: #9c9c9c;
+  --grade: #303030;
+  --eixo: #474747;
+  --serie: #338ced;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 56px;
+}
+
+h1, h2, p, dl, dd { margin: 0; }
+h1 { font-size: 24px; line-height: 1.25; font-weight: 650; }
+h2 { font-size: 17px; font-weight: 600; }
+.apoio { color: var(--texto-2); font-size: 14px; }
+
+header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.botao { flex: none; }
+
+/* Resumo */
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 56px;
+  margin: 36px 0 40px;
+}
+.rotulo { font-size: 15px; }
+.numero {
+  font-size: clamp(48px, 8vw, 76px);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.destaque .apoio { font-size: 16px; }
+.indicadores { display: flex; flex-wrap: wrap; gap: 20px 40px; }
+.indicadores dt { color: var(--texto-2); font-size: 14px; }
+.indicadores dd { font-size: 22px; font-weight: 600; line-height: 1.3; }
+.indicadores dd small { display: block; color: var(--texto-2); font-size: 14px; font-weight: 400; }
+
+/* Filtro */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.filtros button, .botao {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--eixo);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.filtros button:hover, .botao:hover { background: var(--grade); }
+.filtros button[aria-pressed="true"] {
+  background: var(--texto);
+  border-color: var(--texto);
+  color: var(--superficie);
+}
+:focus-visible { outline: 2px solid var(--serie); outline-offset: 2px; }
+
+/* Gráfico */
+.cartao {
+  position: relative;
+  margin-bottom: 16px;
+  padding: 20px;
+  border: 1px solid var(--grade);
+  border-radius: 8px;
+  background: var(--superficie);
+}
+#grafico { margin-top: 12px; border-radius: 4px; }
+#grafico svg { display: block; width: 100%; }
+.cartao svg text { fill: var(--texto-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cartao svg text.valor {
+  fill: var(--texto);
+  font-size: 13px;
+  font-weight: 600;
+  stroke: var(--superficie);
+  stroke-width: 5px;
+  paint-order: stroke;
+}
+.linha-grade { stroke: var(--grade); }
+.linha-base { stroke: var(--eixo); }
+.coluna { fill: var(--serie); }
+.coluna.parcial { fill-opacity: 0.4; }
+.alvo { fill: transparent; }
+.mes.ativo .alvo { fill: var(--texto); fill-opacity: 0.07; }
+
+.dica {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: 240px;
+  padding: 10px 12px;
+  border: 1px solid var(--eixo);
+  border-radius: 6px;
+  background: var(--superficie);
+  font-size: 13px;
+  pointer-events: none;
+}
+.dica strong { display: block; font-size: 17px; line-height: 1.3; }
+.dica span { display: block; color: var(--texto-2); }
+
+/* Tabela */
+summary { cursor: pointer; font-weight: 600; }
+.rolagem { max-height: 440px; margin-top: 12px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--grade); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { position: sticky; top: 0; background: var(--superficie); color: var(--texto-2); font-weight: 500; }
+tbody th { font-weight: 500; }
+
+footer { margin-top: 24px; max-width: 68ch; }
+
+@media (max-width: 600px) {
+  main { padding: 24px 16px 40px; }
+  .cartao { padding: 16px 12px; }
+}
